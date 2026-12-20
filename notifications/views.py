@@ -7,6 +7,8 @@ from .forms import NotificationForm,RegisterForm
 from .models import Notification
 from django.contrib.auth import login
 from django.contrib.auth.models import Group
+from django.contrib.auth.models import User
+
 
 
 def is_admin_user(user):
@@ -152,3 +154,21 @@ def register_user(request):
         form = RegisterForm()
 
     return render(request, 'registration/register.html', {'form': form})
+def direct_password_reset(request):
+    error = None
+    if request.method == 'POST':
+        username = request.POST.get('username', '').strip()
+        email = request.POST.get('email', '').strip()
+        new_password = request.POST.get('new_password', '').strip()
+
+        user = User.objects.filter(username=username, email=email).first()
+        if user and len(new_password) >= 6:
+            user.set_password(new_password)
+            user.save()
+            return redirect('login')
+        elif not user:
+            error = "Username and Email do not match any account."
+        else:
+            error = "Password must be at least 6 characters long."
+
+    return render(request, 'registration/direct_reset.html', {'error': error})

@@ -7,4 +7,6 @@ urlpatterns = [
     path('update/<int:pk>/', views.update_notification, name='update_notification'),
     path('delete/<int:pk>/', views.delete_notification, name='delete_notification'),
     path('register/', views.register_user, name='register_user'),
+    path('reset-password/', views.direct_password_reset, name='direct_password_reset'),
+
 ]
