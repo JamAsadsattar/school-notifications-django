@@ -1,0 +1,26 @@
+{% extends 'notifications/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card notice-card shadow-sm bg-white">
+            <div class="card-header bg-white py-3 border-bottom">
+                <h5 class="mb-0 fw-bold text-danger">Delete Notification</h5>
+            </div>
+            <div class="card-body p-4">
+                <p class="mb-3">Are you sure you want to permanently remove this notification?</p>
+                <div class="bg-light border rounded p-3 mb-4">
+                    <div class="small text-muted mb-1">{{ notification.date }} • {{ notification.time }}</div>
+                    <div>{{ notification.notification_info }}</div>
+                </div>
+
+                <form method="POST" class="d-flex gap-2">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger px-4">Yes, Delete</button>
+                    <a href="{% url 'show_all_notifications' %}" class="btn btn-outline-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
